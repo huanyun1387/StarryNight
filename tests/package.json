@@ -1,0 +1,14 @@
+{
+  "name": "starry-night-checks",
+  "version": "1.8.0",
+  "private": true,
+  "description": "Interactive tests for 星夜",
+  "scripts": {
+    "test": "node test.cjs && node scale.cjs && node gestures.cjs && node currents.cjs && node flow.cjs && node handoff.cjs && node vortex.cjs && node bloom.cjs && node tints.cjs && node wording.cjs && node bridge.cjs",
+    "interop": "node interop.cjs",
+    "sdk": "node embed-demo.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

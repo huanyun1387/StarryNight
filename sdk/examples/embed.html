@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星夜 · 嵌入示例</title>
+<style>
+  html { color-scheme:dark }
+  body { margin:0; height:100dvh; overflow:hidden; background:radial-gradient(ellipse at 45% 30%,#112849,#040d1d 70%) }
+  #night { width:100%;height:100% }
+  output { position:fixed;inset:auto 0 2.5vh;text-align:center;font:16px KaiTi,serif;letter-spacing:.11em;color:#f9e4aa;pointer-events:none }
+</style>
+<main id="night"></main>
+<output id="status" aria-live="polite">展卷中…</output>
+<script src="../StarryNight.js"></script>
+<script>
+(async()=>{
+  const status=document.getElementById('status');
+  const ui=StarryNightUI.mount(document.getElementById('night'));
+  const {themes}=await ui.call('describe');
+  await ui.call('panel',{controls:[
+    {id:'palette',kind:'button',label:'另换丹青',tip:'由外层网页为星空换色。'},
+    {id:'motion',label:'丹青流转',value:true},
+    {id:'inspect',kind:'button',label:'入画一游'},
+    {id:'stars',label:'群星垂辉',value:true},
+    {id:'village',label:'万家灯火',value:true},
+    {id:'more',kind:'button',label:'总览诸项',tip:'展开星夜原有的三十二项设置。'}
+  ]});
+  let theme=0;
+  ui.on(async packet=>{
+    if(packet.event!=='control')return;
+    const {id,value}=packet.data;
+    try{
+      if(id==='palette'){
+        const next=themes[++theme%themes.length];
+        await ui.call('set',{theme:next.key});status.textContent=next.zh;
+      }else if(id==='inspect'){
+        status.textContent='';await ui.call('action',{name:'inspect'});
+      }else if(id==='more'){
+        await ui.call('panel',{controls:[]});status.textContent='';
+      }else{
+        const key={motion:'flow',stars:'starlight',village:'village'}[id];
+        await ui.call('set',{settings:{[key]:value}});
+        status.textContent=value?'已启':'已止';
+      }
+    }catch(e){status.textContent=e.message}
+  });
+  await ui.call('watch',{enabled:true});
+  status.textContent='轻叩星芒，另换丹青';
+  addEventListener('pagehide',()=>ui.destroy(),{once:true});
+})().catch(e=>document.getElementById('status').textContent=e.message);
+</script>
+</html>

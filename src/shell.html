@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#061229">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>星夜 · Nocturne</title>
+<link rel="stylesheet" href="night.css">
+</head>
+<body>
+<script>if(window.chrome?.webview && location.hash==='#desktop')document.documentElement.classList.add('native');
+else if(location.hash==='#embed')document.documentElement.classList.add('embedded');</script>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<div id="screen" hidden aria-hidden="true">
+  <canvas id="vista"></canvas><canvas id="traces" hidden></canvas>
+</div>
+<div id="place">
+  <main id="stage" aria-label="星夜图卷">
+    <div id="rig">
+      <div id="picture">
+        <div id="art" aria-hidden="true">
+          <canvas id="sky"></canvas>
+          <canvas id="lights"></canvas>
+        </div>
+        <div id="vellum" aria-hidden="true"></div>
+        <section id="tools" aria-label="卷中诸项">
+          <button id="inspect" type="button" aria-label="入画一游"></button>
+          <canvas id="cast" aria-hidden="true" hidden></canvas>
+          <div id="front">
+            <header id="actions"></header>
+            <div id="page" tabindex="-1"></div>
+            <footer id="foot"></footer>
+          </div>
+        </section>
+      </div>
+      <div id="arc">
+        <div id="lune">
+          <canvas id="crescent" aria-hidden="true"></canvas>
+          <canvas id="tide" aria-hidden="true"></canvas>
+        </div>
+        <nav id="nav" aria-label="分门别类">
+          <canvas id="selected" width="210" height="210" aria-hidden="true"></canvas>
+          <span id="selectGlow" aria-hidden="true"><i></i><b></b></span>
+        </nav>
+        <form id="find" role="search" autocomplete="off" hidden>
+          <span class="lens"></span><input id="query" type="search" spellcheck="false" placeholder="按名寻之" aria-label="按名寻之">
+          <button type="button" id="clear" aria-label="止寻"></button>
+        </form>
+      </div>
+      <div id="meters" hidden></div>
+    </div>
+    <canvas id="spell" aria-hidden="true"></canvas>
+    <button id="orb" aria-label="展开画卷" hidden><canvas id="orbPaint" aria-hidden="true"></canvas></button>
+  </main>
+  <div id="tip" role="tooltip" hidden></div>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <div id="menu" role="menu" hidden></div>
+</div>
+<noscript>欲展此卷，须以能行 JavaScript 之浏览器启之。</noscript>
+<script src="atelier.js"></script>
+<script src="details.js"></script>
+<script src="backdrop.js"></script>
+<script src="motion.js"></script>
+<script src="landscape.js"></script>
+<script src="palette.js"></script>
+<script src="pigment.js"></script>
+<script src="stream.js"></script>
+<script src="contour.js"></script>
+<script src="valley.js"></script>
+<script src="vortex.js"></script>
+<script src="bloom.js"></script>
+<script src="gather.js"></script>
+<script src="inspection.js"></script>
+<script src="orb.js"></script>
+<script src="painting.js"></script>
+<script src="sound.js"></script>
+<script src="depth.js"></script>
+<script src="bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
